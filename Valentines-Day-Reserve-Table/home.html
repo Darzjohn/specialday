@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>May Love Day - A Celebration of Love</title>
+    <link rel="stylesheet" href="styles_Home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💜</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <h1><i class="fas fa-heart"></i> May Love Day</h1>
+                <p class="subtitle">Celebrate the magic of love</p>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#love-zone" class="nav-link active">Love Zone</a></li>
+                    <li><a href="#memories" class="nav-link">Memories</a></li>
+                    <li><a href="#flower" class="nav-link">Flower</a></li>
+                    <li><a href="#surprise" class="nav-link">Surprise</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-text">
+                    <h2>Welcome to May Love Day</h2>
+                    <p>A special day to celebrate love in all its forms. Explore the magic of romance, create memories, and discover surprises.</p>
+                    <div class="magic-word-prompt">
+                        <p><i class="fas fa-star"></i> Hey pretty, what's the magic word?</p>
+                        <div class="input-container">
+                            <input type="text" id="magic-word-input" placeholder="Enter the magic word...">
+                            <button id="magic-word-button">Enter</button>
+                        </div>
+                        <p class="hint">Hint: It's a word that opens hearts <i class="fas fa-heart"></i></p>
+                    </div>
+                </div>
+                <div class="welcome-image">
+                    <div class="heart-animation">
+                        <i class="fas fa-heart main-heart"></i>
+                        <i class="fas fa-heart heart-1"></i>
+                        <i class="fas fa-heart heart-2"></i>
+                        <i class="fas fa-heart heart-3"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sections Container -->
+            <div class="sections-container">
+                <!-- Love Zone Section -->
+                <section id="love-zone" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-heartbeat"></i> Love Zone</h2>
+                        <p>Your personal space for romance and affection</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="love-message">
+                            <h3>Express Your Feelings</h3>
+                            <p>Love is the most beautiful feeling in the world. Take a moment to appreciate the special people in your life.</p>
+                            <textarea id="love-note" placeholder="Write a love note here..."></textarea>
+                            <button id="save-love-note"><i class="fas fa-save"></i> Save Love Note</button>
+                        </div>
+                        <div class="love-quote">
+                            <h3>Quote of the Day</h3>
+                            <div class="quote-container">
+                                <p class="quote-text">"Love is composed of a single soul inhabiting two bodies."</p>
+                                <p class="quote-author">- Aristotle</p>
+                            </div>
+                            <button id="new-quote"><i class="fas fa-sync-alt"></i> New Quote</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Memories Section -->
+                <section id="memories" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-images"></i> Memories</h2>
+                        <p>Cherish your precious moments together</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="memory-gallery">
+                            <div class="memory-item">
+                                <div class="memory-img img-1"></div>
+                                <p>First meeting</p>
+                            </div>
+                            <div class="memory-item">
+                                <div class="memory-img img-2"></div>
+                                <p>Special date</p>
+                            </div>
+                            <div class="memory-item">
+                                <div class="memory-img img-3"></div>
+                                <p>Celebration</p>
+                            </div>
+                            <div class="memory-item">
+                                <div class="memory-img img-4"></div>
+                                <p>Together forever</p>
+                            </div>
+                        </div>
+                        <div class="add-memory">
+                            <h3>Add Your Memory</h3>
+                            <input type="text" id="memory-title" placeholder="Memory title">
+                            <button id="add-memory-btn"><i class="fas fa-plus-circle"></i> Add New Memory</button>
+                            <p class="note">* Create your own memory by clicking the button above</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Flower Section -->
+                <section id="flower" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-seedling"></i> Flower</h2>
+                        <p>Discover the language of flowers</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="flower-info">
+                            <div class="flower-display">
+                                <div class="flower" id="main-flower">
+                                    <div class="flower-center"></div>
+                                    <div class="petal p1"></div>
+                                    <div class="petal p2"></div>
+                                    <div class="petal p3"></div>
+                                    <div class="petal p4"></div>
+                                    <div class="petal p5"></div>
+                                    <div class="petal p6"></div>
+                                    <div class="stem"></div>
+                                    <div class="leaf leaf1"></div>
+                                    <div class="leaf leaf2"></div>
+                                </div>
+                            </div>
+                            <div class="flower-description">
+                                <h3>Purple Rose</h3>
+                                <p>The purple rose symbolizes enchantment, love at first sight, and majesty. It represents the magical feeling of falling in love.</p>
+                                <p>In the language of flowers, purple roses convey admiration and adoration for someone special.</p>
+                                <div class="flower-actions">
+                                    <button id="grow-flower"><i class="fas fa-expand-alt"></i> Grow Flower</button>
+                                    <button id="change-color"><i class="fas fa-palette"></i> Change Color</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Surprise Section -->
+                <section id="surprise" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-gift"></i> Surprise</h2>
+                        <p>Unlock a special surprise for your loved one</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="surprise-container">
+                            <div class="surprise-box closed" id="surprise-box">
+                                <div class="ribbon"></div>
+                                <div class="box-lid"></div>
+                                <div class="box-body">
+                                    <p>Click to open!</p>
+                                </div>
+                            </div>
+                            <div class="surprise-message" id="surprise-message">
+                                <h3>You are amazing!</h3>
+                                <p>This special message is just for you. Remember that you are loved, appreciated, and cherished.</p>
+                                <p>You make the world a better place just by being in it. Never forget how special you are!</p>
+                                <div class="hearts-fall">
+                                    <i class="fas fa-heart"></i>
+                                    <i class="fas fa-heart"></i>
+                                    <i class="fas fa-heart"></i>
+                                    <i class="fas fa-heart"></i>
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                            </div>
+                            <button id="reset-surprise"><i class="fas fa-redo"></i> Reset Surprise</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart"></i> for May Love Day</p>
+            <p>Celebrate love every day, not just on special occasions</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Confetti Effect Container -->
+    <div id="confetti-container"></div>
+
+    <!-- Scripts -->
+    <script src="script_Home.js"></script>
+</body>
+</html>

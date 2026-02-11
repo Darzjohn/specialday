@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>May Love Day - Login</title>
+    <link rel="stylesheet" href="styles_LogIn.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="hearts-background">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+            <h1 class="title">Welcome to May Love Day</h1>
+            <p class="subtitle">A special day to celebrate love in all its forms. Explore the magic of romance, create memories, and discover surprises.</p>
+        </header>
+
+        <main class="main-content">
+            <div class="login-container">
+                <div class="login-header">
+                    <i class="fas fa-lock-open"></i>
+                    <h2>Enter the Magic Word</h2>
+                    <p class="prompt">★ Hey pretty, what's the magic word?</p>
+                </div>
+                
+                <div class="login-form">
+                    <div class="input-container">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="magicWord" placeholder="Type the magic word here...">
+                        <button id="showPassword" class="show-password-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="hint">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Hint: It's a word that opens hearts ❤️</span>
+                    </div>
+                    
+                    <button id="enterBtn" class="enter-btn">
+                        Enter <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <div class="message" id="message"></div>
+                </div>
+                
+                <div class="romantic-quote">
+                    <p>"Love is the master key that opens the gates of happiness." - Oliver Wendell Holmes</p>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>May Love Day © 2026 | Made with <i class="fas fa-heart"></i> for romantics everywhere</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const magicWordInput = document.getElementById('magicWord');
+            const enterBtn = document.getElementById('enterBtn');
+            const message = document.getElementById('message');
+            const showPasswordBtn = document.getElementById('showPassword');
+            
+            // Show/hide password functionality
+            showPasswordBtn.addEventListener('click', function() {
+                if (magicWordInput.type === 'password') {
+                    magicWordInput.type = 'text';
+                    showPasswordBtn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                } else {
+                    magicWordInput.type = 'password';
+                    showPasswordBtn.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            });
+            
+            // Enter button functionality
+            enterBtn.addEventListener('click', function() {
+                const magicWord = magicWordInput.value.trim();
+                
+                if (!magicWord) {
+                    showMessage('Please enter the magic word!', 'error');
+                    shakeInput();
+                    return;
+                }
+                
+                // Check if the magic word is correct (example: "love")
+                if (magicWord.toLowerCase() === 'love') {
+                    showMessage('Correct! The magic word opens hearts! ❤️ Redirecting...', 'success');
+                    magicWordInput.value = '';
+                    
+                    // Simulate redirection after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'home.html';
+                    }, 2000);
+                } else {
+                    showMessage('Not quite! Try again. Remember: it\'s a word that opens hearts.', 'error');
+                    shakeInput();
+                }
+            });
+            
+            // Allow Enter key to submit
+            magicWordInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    enterBtn.click();
+                }
+            });
+            
+            // Show message function
+            function showMessage(text, type) {
+                message.textContent = text;
+                message.className = 'message ' + type;
+                message.style.display = 'block';
+                
+                // Hide message after 4 seconds
+                setTimeout(() => {
+                    message.style.display = 'none';
+                }, 4000);
+            }
+            
+            // Shake input animation for wrong password
+            function shakeInput() {
+                magicWordInput.classList.add('shake');
+                setTimeout(() => {
+                    magicWordInput.classList.remove('shake');
+                }, 500);
+            }
+            
+            // Add floating hearts animation
+            createFloatingHearts();
+        });
+        
+        function createFloatingHearts() {
+            const container = document.querySelector('.container');
+            const colors = ['#9c27b0', '#673ab7', '#7b1fa2', '#ab47bc', '#ba68c8'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                heart.classList.add('floating-heart');
+                
+                // Random properties
+                const size = Math.random() * 20 + 10;
+                const startPosition = Math.random() * 100;
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                heart.style.left = `${startPosition}%`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.color = color;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
